@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<title>AutoControl IL</title>
+<style>
+:root{--bg:#0c141d;--panel:#142330;--panel2:#1a2d3b;--line:#294252;--text:#eef5f8;--muted:#9bb0bd;--green:#32d6a0;--blue:#55b8ff;--amber:#ffbf69;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1b3b4a 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding-bottom:86px}
+header{padding:22px 18px 16px;background:#101c27dd;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;justify-content:space-between}.brand h1{font-size:21px;margin:0;letter-spacing:.2px}.logo{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--green),#168cbb);display:grid;place-items:center;color:#08202a;font-weight:900;font-size:20px}
+.tag{font-size:11px;color:var(--green);border:1px solid #287b68;padding:5px 9px;border-radius:20px}
+main{max-width:760px;margin:auto;padding:18px 15px}.eyebrow{font-size:12px;color:var(--muted);margin:0 0 5px}.welcome{font-size:24px;font-weight:750;margin:0 0 16px}
+.vehicle{background:linear-gradient(120deg,#1a3543,#142330);border:1px solid #315467;border-radius:18px;padding:16px;margin-bottom:16px}.vehicle-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.vehicle h2{font-size:17px;margin:3px 0}.vehicle p{font-size:12px;color:var(--muted);margin:0}.demo{background:#49351c;color:#ffd08a;border-radius:20px;padding:5px 9px;font-size:10px;white-space:nowrap}
+.section-title{font-size:16px;margin:22px 0 11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric,.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.metric .name{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:25px;margin:7px 0 2px}.unit{font-size:12px;color:var(--muted)}.tile{min-height:104px;text-align:right;color:var(--text);font:inherit;cursor:pointer}.tile .ico{font-size:23px;display:block;margin-bottom:8px}.tile b{display:block;font-size:14px}.tile small{color:var(--muted);font-size:11px}.tile:active,.nav button:active{transform:scale(.98)}
+.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin-top:15px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.notice{border:1px solid #70562d;background:#332918;color:#ffdb9e;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin:14px 0}
+.page{display:none}.page.active{display:block}.back{border:0;background:transparent;color:var(--blue);font:inherit;padding:8px 0;cursor:pointer}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.muted{color:var(--muted)}.big{font-size:28px;font-weight:750}.bar{height:7px;background:#263c49;border-radius:9px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:9px}
+button.primary{width:100%;border:0;border-radius:13px;padding:13px;background:linear-gradient(100deg,#28c995,#32a9d7);color:#06232a;font-weight:800;font-size:14px;margin-top:12px;cursor:pointer}
+.listitem{padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.code{color:#ffbd79;font-weight:800;direction:ltr;display:inline-block}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#49351c;color:#ffd08a}
+select{width:100%;background:#0e1b25;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px;font:inherit;margin:8px 0 12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#101c27f2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5;backdrop-filter:blur(12px)}
+.nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:10px;padding:5px 2px;cursor:pointer}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--green)}
+footer{text-align:center;color:#718896;font-size:10px;padding:24px 10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo"><div class="mark">A</div><div><h1>AutoControl IL</h1><div style="font-size:11px;color:var(--muted)">אבחון וניהול רכב</div></div></div><span class="tag">גרסת הדגמה</span></div></header>
+<main>
+<section id="home" class="page active">
+<p class="eyebrow">לוח הבקרה שלך</p><h2 class="welcome">שלום, ברוך הבא</h2>
+<div class="vehicle"><div class="vehicle-top"><div><p>הרכב הנבחר</p><h2 id="vehicleName">Mitsubishi Triton 2018</h2><p>דיזל · אוטומט</p></div><span class="demo">נתוני הדגמה</span></div><div class="status"><i class="dot"></i><span>ממתין לחיבור למתאם OBD</span></div></div>
+<div class="notice">⚠️ הנתונים המוצגים כרגע הם להמחשה בלבד. האפליקציה עדיין אינה מחוברת לרכב ואינה קוראת נתונים אמיתיים.</div>
+<div class="section-title">מדדים לדוגמה</div><div class="grid">
+<div class="metric"><div class="name">סל״ד מנוע</div><strong>820</strong><span class="unit">סל״ד</span></div>
+<div class="metric"><div class="name">טמפרטורת נוזל קירור</div><strong>86°</strong><span class="unit">צלזיוס</span></div>
+<div class="metric"><div class="name">מתח מצבר</div><strong>14.2</strong><span class="unit">וולט</span></div>
+<div class="metric"><div class="name">עומס מנוע</div><strong>18%</strong><span class="unit">הדמיה</span></div></div>
+<div class="section-title">מערכות האפליקציה</div><div class="grid tiles">
+<button class="tile" onclick="show('live')"><span class="ico">📈</span><b>נתונים בזמן אמת</b><small>מדדים וגרפים</small></button>
+<button class="tile" onclick="show('diagnostics')"><span class="ico">🔎</span><b>סריקת תקלות</b><small>קודים והסברים</small></button>
+<button class="tile" onclick="show('systems')"><span class="ico">🚘</span><b>מערכות הרכב</b><small>מנוע, ABS ועוד</small></button>
+<button class="tile" onclick="show('settings')"><span class="ico">⚙️</span><b>הגדרות וקידוד</b><small>הכנה לפיתוח</small></button>
+</div></section>
+<section id="live" class="page"><button class="back" onclick="show('home')">← חזרה למסך הראשי</button><h2>נתונים בזמן אמת</h2><div class="notice">נתוני הדגמה בלבד — אין חיבור פעיל לרכב.</div><div class="card"><div class="row"><span>סל״ד מנוע</span><b class="big">820</b></div><div class="bar"><span style="width:22%"></span></div></div><div class="card" style="margin-top:10px"><div class="row"><span>עומס מנוע</span><b class="big">18%</b></div><div class="bar"><span style="width:18%"></span></div></div><div class="card" style="margin-top:10px"><div class="row"><span>טמפרטורת נוזל קירור</span><b class="big">86°C</b></div><div class="bar"><span style="width:57%"></span></div></div><div class="card" style="margin-top:10px"><div class="row"><span>מתח מצבר</span><b class="big">14.2V</b></div><div class="bar"><span style="width:82%"></span></div></div></section>
+<section id="diagnostics" class="page"><button class="back" onclick="show('home')">← חזרה למסך הראשי</button><h2>סריקת תקלות</h2><div class="notice">אין כרגע תקשורת עם מחשב הרכב. לא בוצעה סריקה אמיתית.</div><div class="card"><div class="row"><b>תוצאות סריקה</b><span class="pill">הדגמה</span></div><p class="muted" style="font-size:13px">כאן יוצגו קודי תקלה, חומרת התקלה, הסבר בעברית ונתוני Freeze Frame לאחר חיבור אמיתי.</p><div class="listitem"><span class="code">P0000</span> <span class="muted">דוגמה למבנה קוד בלבד — לא תקלה שנמצאה</span></div></div><button class="primary" onclick="alert('סריקה אמיתית תהיה זמינה לאחר פיתוח וחיבור OBD תואם.')">התחל סריקה (בקרוב)</button></section>
+<section id="systems" class="page"><button class="back" onclick="show('home')">← חזרה למסך הראשי</button><h2>מערכות הרכב</h2><div class="notice">זמינות המערכות תלויה ביצרן, בדגם, בשנתון ובגישה שמאפשר המתאם.</div><div class="card"><div class="listitem">🛠️ מחשב מנוע (ECU)</div><div class="listitem">⚙️ תיבת הילוכים</div><div class="listitem">🛑 מערכת ABS</div><div class="listitem">🛡️ כריות אוויר (SRS)</div><div class="listitem">四 מערכת הנעה 4X4</div><div class="listitem">🔋 מערכת טעינה ומצבר</div></div></section>
+<section id="settings" class="page"><button class="back" onclick="show('home')">← חזרה למסך הראשי</button><h2>הגדרות וקידוד</h2><div class="notice">שינוי הגדרות ברכב יתווסף רק לאחר שנממשק פרוטוקולים מתאימים ונאמת כל פעולה. אין לבצע כתיבה למחשב הרכב בשלב ההדגמה.</div><div class="card"><label for="vehicleSelect">בחירת רכב</label><select id="vehicleSelect" onchange="document.getElementById('vehicleName').textContent=this.value"><option>Mitsubishi Triton 2018</option><option>Toyota Hilux</option><option>Hyundai Tucson</option><option>Kia Sportage</option><option>BMW סדרה 3</option><option>Mercedes-Benz</option><option>Volkswagen</option><option>יצרן אחר</option></select><div class="listitem">קיפול מראות בנעילה <span class="pill">בתכנון</span></div><div class="listitem">סגירת חלונות בנעילה <span class="pill">בתכנון</span></div><div class="listitem">הגדרות תאורה ונוחות <span class="pill">בתכנון</span></div></div></section>
+</main>
+<nav class="nav">
+<button class="active" data-page="home" onclick="show('home')"><span>⌂</span>ראשי</button>
+<button data-page="live" onclick="show('live')"><span>◷</span>נתונים</button>
+<button data-page="diagnostics" onclick="show('diagnostics')"><span>⌕</span>אבחון</button>
+<button data-page="settings" onclick="show('settings')"><span>⚙</span>הגדרות</button>
+</nav>
+<footer>AutoControl IL · אב טיפוס ראשוני · גרסת הדגמה</footer>
+<script>
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body></html>
